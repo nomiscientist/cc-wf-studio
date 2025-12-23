@@ -1,13 +1,13 @@
 {
   "name": "cc-wf-studio-webview",
-  "version": "3.9.0",
+  "version": "3.9.1",
   "private": true,
   "license": "AGPL-3.0-or-later",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
-    "build:dev": "tsc && vite build --mode development --minify false",
+    "dev": "node init && vite",
+    "build": "node init && tsc && vite build",
+    "build:dev": "node init && tsc && vite build --mode development --minify false",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest watch"

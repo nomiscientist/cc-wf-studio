@@ -2,7 +2,7 @@
   "name": "cc-wf-studio",
   "displayName": "Claude Code Workflow Studio",
   "description": "Visual workflow editor for Claude Code Slash Commands, Sub Agents, Agent Skills, and MCP Tools",
-  "version": "3.9.0",
+  "version": "3.9.1",
   "publisher": "breaking-brake",
   "icon": "resources/icon.png",
   "repository": {
@@ -76,12 +76,12 @@
   "scripts": {
     "vscode:prepublish": "npm run build",
     "generate:toon": "npx tsx scripts/generate-toon-schema.ts",
-    "build": "npm run generate:toon && npm run build:webview && npm run build:extension",
-    "build:dev": "npm run build:webview:dev && npm run build:extension:dev",
-    "build:webview": "cd src/webview && npm run build",
-    "build:webview:dev": "cd src/webview && npm run build:dev",
-    "build:extension": "vite build --config vite.extension.config.ts",
-    "build:extension:dev": "vite build --config vite.extension.config.ts --mode development",
+    "build": "node init && npm run generate:toon && npm run build:webview && npm run build:extension",
+    "build:dev": "node init && npm run build:webview:dev && npm run build:extension:dev",
+    "build:webview": "node init && cd src/webview && npm run build",
+    "build:webview:dev": "node init && cd src/webview && npm run build:dev",
+    "build:extension": "node init && vite build --config vite.extension.config.ts",
+    "build:extension:dev": "node init && vite build --config vite.extension.config.ts --mode development",
     "compile": "tsc -p ./",
     "watch": "vite build --config vite.extension.config.ts --watch",
     "watch:webview": "cd src/webview && npm run dev",
@@ -111,6 +111,8 @@
     "@modelcontextprotocol/sdk": "^1.24.3",
     "@slack/web-api": "^7.13.0",
     "@toon-format/toon": "^1.4.0",
-    "nano-spawn": "^2.0.0"
+    "dotenv": "^8.2.0",
+    "nano-spawn": "^2.0.0",
+    "node-fetch": "^3.3.2"
   }
 }
